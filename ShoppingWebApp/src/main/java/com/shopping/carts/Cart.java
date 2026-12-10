@@ -9,4 +9,5 @@ public interface Cart {
 	public void addCart(Product objProduct);
 	public void deleteProductFromCart(Product objProduct);
 	public Iterator<Product> getAllProducts();
+	public void deleteCart();
 }

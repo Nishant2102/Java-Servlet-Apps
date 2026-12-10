@@ -26,5 +26,10 @@ public class ShoppingCart implements Cart{
 		return iter;
 	}
 
+	@Override
+	public void deleteCart() {
+		productList.removeAll(productList);
+	}
+	
 	
 }

@@ -59,6 +59,7 @@ public class ListCart extends HttpServlet {
 		session.setAttribute("total", total);
 		out.println("</tr>");
 		out.println("</table>");
+		out.println("<button><a href='Category'>Back To Category</a></button></br>");
 		out.println("<button><a href='Logout'>Logout</a></button></br>");
 		out.println("<button><a href='Pay.html'>Pay</a></button>");
 		out.println("</body>");
