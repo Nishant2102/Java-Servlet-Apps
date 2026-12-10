@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib version="3.1" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_1.xsd ">
+  <tlib-version>1</tlib-version>
+  <short-name>sql</short-name>
+  <tag>
+  	<name>connect</name>
+  	<tag-class>com.webapp.tags.SqlConnect</tag-class>
+  <body-content>JSP</body-content>
+  <attribute>
+  <name>driver</name>
+	<required>true</required>
+	<rtexprvalue>true</rtexprvalue>
+  </attribute>
+  <attribute>
+  	<name>url</name>
+  	<required>true</required>
+  	<rtexprvalue>true</rtexprvalue>
+  </attribute>
+  <attribute>
+  	<name>dbUser</name>
+  	<required>true</required>
+  	<rtexprvalue>true</rtexprvalue>
+  </attribute>
+  <attribute>
+  <name>dbPassword</name>
+  <required>true</required>
+  <rtexprvalue>true</rtexprvalue>
+  </attribute>
+  </tag>
+</taglib>
