@@ -8,6 +8,6 @@ public interface ContactsService {
 	
 	public void createContact(ContactDto dto);
 	
-	public Iterator<ContactDto> getAllContacts();
+	public Iterator<ContactDto> getAllContacts(int pageNo, int size);
 
 }

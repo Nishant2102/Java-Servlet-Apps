@@ -3,6 +3,9 @@ package com.springboot.boot.bootProject1.Dao;
 import java.util.Iterator;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import com.springboot.boot.bootProject1.entity.Contacts;
@@ -15,9 +18,9 @@ public class ContactsDaoImpl implements ContactsDao {
 	ContactsRepository contactsRepository;
 	
 	@Override
-	public Iterator<Contacts> allContacts() {
-		
-		return contactsRepository.findAll().iterator();
+	public Iterator<Contacts> allContacts(int pageNo, int size) {
+		Pageable page = PageRequest.of(pageNo, size,Sort.by("contactName"));
+		return contactsRepository.findAll(page).iterator();
 	}
 
 	@Override
@@ -25,5 +28,7 @@ public class ContactsDaoImpl implements ContactsDao {
 		
 		contactsRepository.save(contact);
 	}
+
+	
 
 }

@@ -25,9 +25,9 @@ public class ContactsServiceImpl implements ContactsService{
 	}
 
 	@Override
-	public Iterator<ContactDto> getAllContacts() {
+	public Iterator<ContactDto> getAllContacts(int pageNo, int size) {
 		ArrayList<ContactDto> list = new ArrayList<>();
-		Iterator<Contacts> iter = contactsDao.allContacts();
+		Iterator<Contacts> iter = contactsDao.allContacts(pageNo, size);
 		while(iter.hasNext()) {
 			Contacts objContacts = iter.next();
 			ContactDto dto = new ContactDto();

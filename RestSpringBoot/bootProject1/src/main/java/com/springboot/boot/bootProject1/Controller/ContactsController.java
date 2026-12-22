@@ -4,6 +4,7 @@ import java.util.Iterator;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,9 +19,9 @@ public class ContactsController {
 	ContactsService contactsService;
 	
 	
-	@GetMapping("/allContacts")
-	public Iterator<ContactDto> allContacts(){
-		return contactsService.getAllContacts();
+	@GetMapping("/Contacts/{paNo}/{size}")
+	public Iterator<ContactDto> allContacts(@PathVariable("paNo") int pageNo, @PathVariable("size") int size){
+		return contactsService.getAllContacts(pageNo,size);
 	}
 	
 	@PostMapping("/newContact")
