@@ -13,7 +13,7 @@ public class AppConfigurator {
 	@Primary
 	public Users ObjUser() {
 		Users objUser = new Users();
-		objUser.setPassword("cdac");
+		objUser.setPassword(System.getenv("DEMO_PASSWORD"));
 		objUser.setUsername("cdac");
 		return objUser;
 	}

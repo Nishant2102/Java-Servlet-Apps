@@ -10,17 +10,17 @@
 </head>
 <body>
 	<h1>HI, set session</h1>
-	<sql:connect driver="com.mysql.cj.jdbc.Driver" url="jdbc:mysql://localhost:3306/shoppingapp" dbUser="root" dbPassword="root">
+	<sql:connect driver="com.mysql.cj.jdbc.Driver" url="jdbc:mysql://localhost:3306/shoppingapp" dbUser='<%= System.getenv("DB_USER") %>' dbPassword='<%= System.getenv("DB_PASSWORD") %>'>
 		<% 
 		Connection connection =(Connection) session.getAttribute("globalConnection"); 
-		PreparedStatement ps = connection.prepareStatement("Select * from users"); 
+		PreparedStatement ps = connection.prepareStatement("SELECT username, name FROM users"); 
 		ResultSet result = ps.executeQuery();
 		%>
 		
 		<table border=1>
 			<tr>
 				<td>userName</td>
-				<td>password</td>
+
 				<td>name</td>
 			</tr>
 			<%
@@ -28,8 +28,8 @@
 			%>
 			<tr>
 				<td><%=result.getString(1)%></td>
+
 				<td><%=result.getString(2)%></td>
-				<td><%=result.getString(3)%></td>
 			</tr>
 			<%				
 			}

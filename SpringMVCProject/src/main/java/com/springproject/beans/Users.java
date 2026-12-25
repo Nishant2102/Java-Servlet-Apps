@@ -44,7 +44,7 @@ public class Users {
 	}
 	@Override
 	public String toString() {
-		return "Users [userName=" + userName + ", password=" + password + ", name=" + name + "]";
+		return "Users [userName=" + userName + ", name=" + name + "]";
 	}
 	
 	

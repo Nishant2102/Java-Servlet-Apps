@@ -42,7 +42,12 @@ public class ApplicationHandler implements ServletContextListener{
 		    e.printStackTrace();
 		}
 		
-		hibernateConfiguration.setProperties(props);
+		for (String key : new String[]{"DB_USER", "DB_PASSWORD"}) {
+            String value = System.getenv(key);
+            if (value == null || value.isBlank()) throw new IllegalStateException("Set " + key);
+            props.setProperty("hibernate.connection." + (key.equals("DB_USER") ? "username" : "password"), value);
+        }
+        hibernateConfiguration.setProperties(props);
 		
 		hibernateConfiguration.addAnnotatedClass(Users.class);
 		hibernateConfiguration.addAnnotatedClass(Categories.class);

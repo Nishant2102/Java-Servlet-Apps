@@ -9,7 +9,7 @@ public class UsersController {
 
 	@PostMapping("/authenticate")
 	public boolean authenticate(@RequestParam("username")String userName, @RequestParam("password")String password) {
-		if(userName.equals("cdac") && password.equals("cdac")){
+		if(userName.equals("cdac") && password.equals(System.getenv("DEMO_PASSWORD"))){
 			return true;
 		}
 		else {

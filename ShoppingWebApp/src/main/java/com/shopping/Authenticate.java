@@ -40,8 +40,11 @@ public class Authenticate extends HttpServlet {
 			
 			String driver = application.getInitParameter("driverClass");
 			String url = application.getInitParameter("url");
-			String dbUser = application.getInitParameter("dbUser");
-			String dbPwd = application.getInitParameter("dbPassword");
+			String dbUser = System.getenv("DB_USER");
+			String dbPwd = System.getenv("DB_PASSWORD");
+            if (dbUser == null || dbPwd == null || dbPwd.isBlank()) {
+                throw new ServletException("Set DB_USER and DB_PASSWORD");
+            }
 			
 			Class.forName(driver);
 			

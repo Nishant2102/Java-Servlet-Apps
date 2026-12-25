@@ -24,7 +24,7 @@ public class Users {
 	
 	@Override
 	public String toString() {
-		return "Users [username=" + username + ", password=" + password + ", name=" + name + "]";
+		return "Users [username=" + username + ", name=" + name + "]";
 	}
 	
 	public String getUsername() {
