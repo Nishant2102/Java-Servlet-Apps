@@ -1,19 +1,8 @@
-# Java web applications
+# Java web projects
 
-Independent exercises in Jakarta Servlets, JSP, JDBC, Hibernate, Spring MVC and Spring Boot. Each top-level directory contains one exercise.
+I started with small servlets and then tried building shopping and login examples with JDBC, Hibernate and Spring. The folders are separate projects. To compare how the same kind of data gets loaded, start with [ShoppingWebApp](ShoppingWebApp/) and [ShoppingAppHibernate](ShoppingAppHibernate/).
 
-## Local setup
-
-Use a local MySQL instance with a disposable shoppingapp database and a dedicated user. Grant only the permissions the selected exercise needs. Supply credentials in the server process environment. For example in Bash:
-
-```bash
-export DB_USER=shopping_demo
-read -rsp "MySQL password: " DB_PASSWORD
-echo
-export DB_PASSWORD
-```
-
-In Eclipse, set the same variables in the Tomcat or Java launch configuration. Restart the server after changing them. The sample login in SpringBootRepositoryAOPProject and the sample bean in SpringBootHibernateProject use a separate DEMO_PASSWORD.
+## Running the examples
 
 | Example | How to start |
 | --- | --- |
@@ -22,4 +11,19 @@ In Eclipse, set the same variables in the Tomcat or Java launch configuration. R
 | ShoppingAppHibernate, SpringMVCProject | Run `mvn package` in the module, then deploy the WAR. |
 | RestSpringBoot, SpringBootHibernateProject, SpringBootRepositoryAOPProject | From the nested bootProject1 directory run `sh mvnw spring-boot:run`. |
 
-Check the selected module's pom.xml for its Java version and the entity mappings or SQL statements for required tables. A complete database dump is not included. Use synthetic data only. These are classroom examples with simplified authentication, unsuitable for real accounts or public deployment.
+## MySQL setup
+
+For the database examples, create a local `shoppingapp` database and a dedicated user. Check the SQL queries or entity mappings for the tables you need. There's no database dump in the repo.
+
+Set the credentials in the process that starts your server. In Bash I use this so the password doesn't go into the command history.
+
+```bash
+export DB_USER=shopping_demo
+read -rsp "MySQL password: " DB_PASSWORD
+echo
+export DB_PASSWORD
+```
+
+In Eclipse, add the same variables to your Tomcat or Java launch configuration and restart the server. The example login in `SpringBootRepositoryAOPProject` and the sample bean in `SpringBootHibernateProject` use a separate `DEMO_PASSWORD`.
+
+Check each module's `pom.xml` for its Java version. These are classroom exercises. Keep them local and use test data only.
